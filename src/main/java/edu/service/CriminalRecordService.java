@@ -1,9 +1,9 @@
-
 package edu.service;
 
 import edu.model.CriminalRecord;
 import edu.repository.CriminalRecordRepository;
 import org.bson.types.ObjectId;
+import java.util.UUID;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,6 +19,9 @@ public class CriminalRecordService {
     }
 
     public CriminalRecord addRecord(CriminalRecord record) {
+        record.setRecordId("CR-" +
+                UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+
         criminalRecordRepository.save(record);
         return record;
     }
