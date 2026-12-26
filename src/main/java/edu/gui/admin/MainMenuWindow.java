@@ -6,6 +6,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.logging.Logger;
 import edu.gui.records.AddCriminalWindow;
+import edu.gui.records.EditRecordsWindow;
 public class MainMenuWindow extends JFrame {
     private static final Logger LOGGER =
             Logger.getLogger(MainMenuWindow.class.getName());
@@ -50,7 +51,11 @@ public class MainMenuWindow extends JFrame {
             });
         }
         if (role.equalsIgnoreCase("Detective") || role.equalsIgnoreCase("Admin")) {
-            addButton(buttonPanel, "Edit Criminal Records", e -> uskoro());
+            addButton(buttonPanel, "Edit Criminal Records", e -> {
+                EditRecordsWindow window = new EditRecordsWindow(this);
+                window.setVisible(true);
+                this.setEnabled(false);
+            });
             addButton(buttonPanel, "Search Criminal Records", e -> uskoro());
         }
         JButton logoutButton = new JButton("Logout");
